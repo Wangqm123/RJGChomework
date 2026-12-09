@@ -273,4 +273,4 @@ curl -X POST http://localhost:8081/api/auth/addUser \
   [attendance-service/测试与缺陷记录.md](attendance-service/测试与缺陷记录.md) 第六节
 - 联调前务必**删掉 `attendance-service/data/`**（H2 文件库，残留的未签退记录会导致签到被拦成 400）
 - 逐条结果与缺陷排查过程见 [attendance-service/测试与缺陷记录.md](attendance-service/测试与缺陷记录.md)
-- 现场演示按 [attendance-service/演示脚本.md](attendance-service/演示脚本.md) 执行（9 步、约 6 分钟，含应急方案与答辩问答）
+- 现场演示按 [attendance-service/演示脚本.md](attendance-service/演示脚本.md) 执行（9 步、约 7 分钟，含应急方案与答辩问答）
