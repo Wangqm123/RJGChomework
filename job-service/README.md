@@ -58,7 +58,8 @@ mvn spring-boot:run
 
 或 VS Code / IDEA 打开 `job-service` 目录，运行 `JobServiceApplication`。
 启动成功后：本服务 `http://localhost:8082`，数据控制台 `http://localhost:8082/h2-console`
-（JDBC URL `jdbc:h2:file:./data/jobdb`，用户 sa，密码空）。
+（JDBC URL 必须与 `application.yml` 完全一致：`jdbc:h2:file:./data/jobdb;MODE=MySQL;AUTO_SERVER=TRUE`，
+用户 sa，密码空；少了 `MODE` / `AUTO_SERVER` 两个参数会因文件锁连不上）。
 
 首次启动会自动执行 `schema.sql`（建表）+ `data.sql`（预置演示数据），幂等可重复启动。
 
