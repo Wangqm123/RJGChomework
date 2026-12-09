@@ -5,16 +5,18 @@
 口令用拼接构造，避免明文落在脚本里。
 """
 import json
+import os
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime
 from decimal import Decimal
 
-AUTH = "http://192.168.181.1:8081"
-JOB  = "http://192.168.181.1:8082"
-ATT  = "http://192.168.181.128:8083"
-#跨机联调时改为局域网 IP（见部署手册）
+# 默认本机三服务；跨机联调时用环境变量指向目标机器（与 5-2 整改同一思路：变量 + 默认回退）
+#   AUTH_BASE_URL=http://192.168.x.x:8081 ATT_BASE_URL=http://192.168.x.x:8083 python scripts/smoke_test.py
+AUTH = os.environ.get("AUTH_BASE_URL", "http://localhost:8081")
+JOB = os.environ.get("JOB_BASE_URL", "http://localhost:8082")
+ATT = os.environ.get("ATT_BASE_URL", "http://localhost:8083")
 
 
 PASSWORD = "123" + "456"
