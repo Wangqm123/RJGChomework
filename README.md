@@ -117,7 +117,7 @@ mvn spring-boot:run
 > `mvn package -DskipTests` 后 `java -jar target/*.jar`，完整说明见《部署手册.md》。
 
 **首次使用先跑一遍测试（验证环境没问题）：**
-在测试文件 `AuthServiceTests.java` 上点 Run，7 个用例全绿即 OK。
+在测试文件 `AuthServiceTests.java` 上点 Run，9 个用例全绿即 OK。
 
 ### 5.4 接口一览（按《接口文档初稿》实现）
 
@@ -139,7 +139,7 @@ mvn spring-boot:run
 三种方式任选：
 
 1. **接口控制台**：双击打开《接口测试台.html》，状态灯变绿后点按钮即可测全部接口，含一键全流程演示
-2. **单元测试**：`mvn test` 或在 `AuthServiceTests.java` 点 Run Tests（7 个用例，含越权 403、篡改 Token 401 反例）
+2. **单元测试**：`mvn test` 或在 `AuthServiceTests.java` 点 Run Tests（9 个用例，含越权 403、篡改 Token 401 反例）
 3. **curl**（假设服务在本机运行）：
 
 ```bash
@@ -228,7 +228,7 @@ curl -X POST http://localhost:8081/api/auth/addUser \
     │       ├── schema.sql                     # 建表语句（t_role + t_user）
     │       └── data.sql                       # 角色字典 + 预置演示账号（哈希密码）
     └── test/java/com/campus/auth
-        └── AuthServiceTests.java              # 7 个单元测试用例
+        └── AuthServiceTests.java              # 9 个单元测试用例
 ```
 
 ## 六、服务二：岗位申请与审核服务（job-service，8082）
